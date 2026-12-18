@@ -1,0 +1,359 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+}
+
+.brand-name {
+  display: block;
+  font-size: 1rem;
+}
+
+.brand-sub,
+.muted,
+.eyebrow,
+.field-hint {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.nav-list {
+  display: grid;
+  gap: 4px;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: var(--text-main);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: background var(--transition);
+}
+
+.nav-item:hover,
+.nav-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sidebar-card {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  text-align: center;
+}
+
+.score-ring {
+  --pct: calc(var(--score, 0) * 1%);
+  width: 84px;
+  height: 84px;
+  margin: 8px auto 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  background: conic-gradient(var(--accent) var(--pct), var(--border) 0);
+  position: relative;
+}
+
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+}
+
+.score-ring > span {
+  position: relative;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.panel,
+.kpi-card,
+.rule-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel {
+  padding: 20px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.panel-head h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.kpi-card {
+  padding: 16px 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.kpi-value {
+  font-size: 1.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-delta.is-ok { color: var(--ok-fg); }
+.kpi-delta.is-warn { color: var(--med-fg); }
+.kpi-delta.is-bad { color: var(--crit-fg); }
+
+.filter-bar,
+.validator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.field--grow {
+  grid-column: span 2;
+}
+
+.field--actions {
+  align-content: end;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-app);
+  color: var(--text-main);
+  font: inherit;
+}
+
+.field:has(input:invalid:not(:placeholder-shown)) input {
+  border-color: var(--crit-fg);
+  background: var(--crit-bg);
+}
+
+.field:has(input:valid:not(:placeholder-shown)) input {
+  border-color: var(--ok-fg);
+}
+
+.csv-dropzone {
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.csv-report {
+  margin-bottom: 18px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-app);
+  display: grid;
+  gap: 12px;
+}
+
+.csv-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.csv-metric {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.csv-metric strong {
+  display: block;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.csv-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.data-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-subtle);
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table tr:has(.row-check:checked) {
+  background: var(--accent-soft);
+}
+
+.data-table tbody tr:hover {
+  background: var(--bg-subtle);
+  cursor: pointer;
+}
+
+.pill,
+.badge,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge--info,
+.tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill--critical { background: var(--crit-bg); color: var(--crit-fg); }
+.pill--high { background: var(--high-bg); color: var(--high-fg); }
+.pill--medium { background: var(--med-bg); color: var(--med-fg); }
+.pill--open { background: var(--crit-bg); color: var(--crit-fg); }
+.pill--review { background: var(--med-bg); color: var(--med-fg); }
+.pill--ok { background: var(--ok-bg); color: var(--ok-fg); }
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--accent-strong);
+}
+
+.btn--secondary {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+.rule-card {
+  padding: 16px;
+}
+
+.rule-card h3 {
+  margin: 10px 0 6px;
+  font-size: 1rem;
+}
+
+.drawer-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-body {
+  padding: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .sidebar,
+  .topbar-actions,
+  .filter-bar,
+  .drawer,
+  .csv-dropzone,
+  #export-csv {
+    display: none !important;
+  }
+
+  body,
+  .panel,
+  .kpi-card,
+  .rule-card,
+  .csv-report,
+  .csv-metric {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+}
